@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <title>Travel buddy — Your journey, made easier.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<div id="auth" class="auth-shell">
+  <div class="auth-brand">
+    <a class="brand" href="#"><span class="brand-mark">⌖</span><span>Travel <b>buddy</b></span></a>
+    <div class="auth-hero">
+      <span class="eyebrow">FOUNTAIN UNIVERSITY • OSOGBO</span>
+      <h1>Your journey,<br><em>made easier.</em></h1>
+      <p>A smarter way for students to find, share and track journeys.</p>
+      <div class="auth-points"><span>✦ Find student rides</span><span>✦ Share travel costs</span><span>✦ Stay connected</span></div>
+      <div class="route-art"><div class="route-line"></div><span class="pin pin-a">●</span><span class="pin pin-b">●</span><div class="car-art">🚙</div><span class="route-label">YOUR NEXT JOURNEY</span></div>
+    </div>
+    <small>© 2026 Travel buddy · Made for campus journeys</small>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-mobile-brand"><a class="brand" href="#"><span class="brand-mark">⌖</span><span>Travel <b>buddy</b></span></a></div>
+    <div class="auth-card">
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Log in</button><button class="tab" data-auth="register">Create account</button></div>
+      <section id="loginForm">
+        <span class="eyebrow">WELCOME BACK</span><h2>Good to see you.</h2><p class="muted">Log in to continue your journey.</p>
+        <label>Email address<input id="loginEmail" type="email" placeholder="you@fountainuniversity.edu.ng"></label>
+        <label>Password<input id="loginPassword" type="password" placeholder="Enter your password"></label>
+        <button class="primary full" id="loginBtn">Log in <span>→</span></button>
+        <p class="tiny center">Prototype access: enter any email and password.</p>
+      </section>
+      <section id="registerForm" class="hidden">
+        <span class="eyebrow">JOIN THE COMMUNITY</span><h2>Create your account.</h2><p class="muted">A few details and you're ready to go.</p>
+        <div class="form-grid">
+          <label class="wide">Full name<input id="regName" placeholder="Your full name"></label>
+          <label>Matric number<input id="regMatric" placeholder="e.g. FUO/24/0001"></label>
+          <label>Phone number<input id="regPhone" type="tel" placeholder="08012345678"></label>
+          <label class="wide">University email<input id="regEmail" type="email" placeholder="Your student email"></label>
+          <label>Department<input id="regDept" placeholder="e.g. Computer Science"></label>
+          <label>Level<select id="regLevel"><option value="">Select level</option><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option></select></label>
+          <label class="wide">Password<input id="regPassword" type="password" placeholder="Create a password (8+ characters)"></label>
+        </div>
+        <button class="primary full" id="registerBtn">Create account <span>→</span></button>
+        <p class="tiny">Email verification is shown as a demo in this prototype. Real OTP delivery needs a backend.</p>
+      </section>
+      <section id="otpForm" class="hidden">
+        <span class="eyebrow">ONE MORE STEP</span><h2>Verify your email.</h2><p class="muted">Enter the demo code below to preview the verification flow.</p>
+        <div class="otp-hint">DEMO OTP <b>123456</b></div>
+        <label>6-digit verification code<input id="otpCode" inputmode="numeric" maxlength="6" placeholder="123456"></label>
+        <button class="primary full" id="verifyBtn">Verify email <span>→</span></button>
+        <button class="text-button full" id="backToRegister">Back to registration</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand side-brand" href="#"><span class="brand-mark">⌖</span><span>Travel <b>buddy</b></span></a>
+    <div class="side-caption">MENU</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="rides"><span>⌕</span> Find a ride</button>
+      <button class="nav-item" data-page="post"><span>＋</span> Post a ride</button>
+      <button class="nav-item" data-page="bookings"><span>▤</span> My bookings</button>
+      <button class="nav-item" data-page="tracking"><span>⌖</span> Journey tracking</button>
+      <button class="nav-item" data-page="notifications"><span>♧</span> Notifications <i class="dot"></i></button>
+    </nav>
+    <div class="side-caption">PERSONAL</div>
+    <nav><button class="nav-item" data-page="profile"><span>◎</span> My profile</button><button class="nav-item" data-page="help"><span>?</span> Help & support</button></nav>
+    <div class="sidebar-bottom"><div class="mini-user"><div class="avatar" id="sideAvatar">S</div><div><b id="sideName">Student</b><small>Fountain University</small></div></div><button class="logout" id="logoutBtn">↗ Log out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-toggle" id="menuToggle">☰</button><div class="crumb">Travel buddy <span>/</span> <b id="crumb">Dashboard</b></div><div class="top-actions"><button class="icon-btn" data-go="notifications" aria-label="Notifications">♧<i></i></button><div class="top-user"><div class="avatar" id="topAvatar">S</div><span id="topName">Student</span></div></div></header>
+    <div class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><span class="eyebrow">YOUR CAMPUS JOURNEY HUB</span><h1>Good day, <span id="welcomeName">Student</span> 👋</h1><p class="muted">Where are you heading today?</p></div><button class="primary" data-go="post">＋ Post a ride</button></div>
+        <div class="hero-card"><div><span class="pill">TRAVEL SMARTER TOGETHER</span><h2>Every journey is<br>better shared.</h2><p>Find a ride, meet fellow students and make your next trip easier.</p><button class="light-btn" data-go="rides">Explore available rides <b>→</b></button></div><div class="hero-illustration"><div class="sun"></div><div class="road"></div><div class="hero-car">🚘</div><span class="floating-pin">⌖</span></div></div>
+        <div class="section-head"><div><h2>Your overview</h2><p class="muted">A quick look at your travel activity.</p></div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">⌕</span><small>Available rides</small><strong id="statRides">3</strong><span class="stat-note">Ready to explore</span></article><article class="stat-card"><span class="stat-icon violet">▤</span><small>My bookings</small><strong id="statBookings">0</strong><span class="stat-note">Your reserved seats</span></article><article class="stat-card"><span class="stat-icon green">⌖</span><small>Journeys completed</small><strong>0</strong><span class="stat-note">More trips ahead</span></article></div>
+        <div class="section-head"><div><h2>Popular journeys</h2><p class="muted">Some routes students may be looking for.</p></div><button class="link-btn" data-go="rides">View all rides →</button></div>
+        <div class="ride-grid" id="dashboardRides"></div>
+      </section>
+      <section class="page" id="page-rides"><div class="page-heading"><div><span class="eyebrow">DISCOVER YOUR NEXT TRIP</span><h1>Find a ride</h1><p class="muted">Search journeys and connect with fellow students.</p></div></div>
+        <div class="search-panel"><label>From<input id="searchFrom" placeholder="e.g. Fountain University"></label><label>To<input id="searchTo" placeholder="Where are you going?"></label><label>Travel date<input id="searchDate" type="date"></label><button class="primary" id="searchBtn">Search rides</button></div>
+        <div class="section-head"><div><h2>Available rides</h2><p class="muted" id="rideCount">Browse sample journeys.</p></div></div><div class="ride-grid" id="allRides"></div>
+      </section>
+      <section class="page" id="page-post"><div class="page-heading"><div><span class="eyebrow">TRAVEL TOGETHER</span><h1>Post a ride</h1><p class="muted">Share your journey with other Fountain University students.</p></div></div>
+        <div class="form-card"><div class="form-grid"><label>Departure location<input id="postFrom" placeholder="Where are you leaving from?"></label><label>Destination<input id="postTo" placeholder="Where are you going?"></label><label>Travel date<input id="postDate" type="date"></label><label>Departure time<input id="postTime" type="time"></label><label>Available seats<input id="postSeats" type="number" min="1" max="8" placeholder="e.g. 3"></label><label>Price per seat (₦)<input id="postPrice" type="number" min="0" placeholder="e.g. 2500"></label><label class="wide">Vehicle / extra information<textarea id="postInfo" rows="3" placeholder="Add vehicle details or anything passengers should know."></textarea></label></div><button class="primary" id="publishRide">Publish ride →</button></div>
+      </section>
+      <section class="page" id="page-bookings"><div class="page-heading"><div><span class="eyebrow">YOUR TRAVEL PLANS</span><h1>My bookings</h1><p class="muted">Keep track of the rides you've booked.</p></div></div><div id="bookingList" class="stack-list"></div></section>
+      <section class="page" id="page-tracking"><div class="page-heading"><div><span class="eyebrow">STAY IN THE LOOP</span><h1>Journey tracking</h1><p class="muted">Your journey updates in one place.</p></div></div><div class="empty-panel"><div class="empty-icon">⌖</div><h2>Tracking starts with your journey</h2><p>When live journey tracking is connected, you'll be able to view trip progress and share a journey link with trusted people.</p><span class="status-chip">GPS integration not connected</span></div></section>
+      <section class="page" id="page-notifications"><div class="page-heading"><div><span class="eyebrow">WHAT'S HAPPENING</span><h1>Notifications</h1><p class="muted">Important updates about your trips.</p></div></div><div class="empty-panel compact"><div class="empty-icon">♧</div><h2>You're all caught up</h2><p>New booking and journey updates will appear here.</p></div></section>
+      <section class="page" id="page-profile"><div class="page-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h1>My profile</h1><p class="muted">Manage your student information.</p></div></div><div class="form-card"><div class="profile-head"><div class="avatar large" id="profileAvatar">S</div><div><h2 id="profileTitle">Student</h2><p class="muted">Fountain University student</p></div></div><div class="profile-details" id="profileDetails"></div><p class="tiny">This prototype stores demo profile information in this browser only.</p></div></section>
+      <section class="page" id="page-help"><div class="page-heading"><div><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Help & support</h1><p class="muted">A few answers to help you get moving.</p></div></div><div class="faq-list"><details open><summary>Who can use Travel buddy?</summary><p>Travel buddy is designed for Fountain University students. A real deployment should verify student eligibility before enabling accounts.</p></details><details><summary>Are the rides shown real?</summary><p>No. The initial website includes sample rides so you can test the interface. Real ride listings need a secure database and user accounts.</p></details><details><summary>Can I track a ride live?</summary><p>Live GPS tracking and parent journey sharing are planned integrations and are not active in this prototype.</p></details></div></section>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="bookModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">RIDE DETAILS</span><h2 id="modalTitle">Book your seat</h2><p class="muted" id="modalMeta"></p><div class="modal-price" id="modalPrice"></div><label>Seats to book<input id="bookSeats" type="number" min="1" value="1"></label><button class="primary full" id="confirmBook">Confirm demo booking</button><p class="tiny">Demo only: no driver is contacted and no payment is taken.</p></div></div>
+<script src="script.js"></script>
+</body></html>
