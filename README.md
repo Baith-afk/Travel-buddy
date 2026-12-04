@@ -3,9 +3,8 @@
 A responsive front-end prototype for Fountain University, Osogbo.
 
 ## Run it
-1. Extract the ZIP file.
-2. Open the `travel_buddy_website` folder in VS Code.
-3. Open `index.html` with Live Server, or double-click it to open in your browser.
+1. Open the `travel_buddy_website` folder in VS Code.
+2. Open `index.html` with Live Server, or double-click it to open in your browser.
 
 ## Demo flow
 - Create an account using the registration form.
